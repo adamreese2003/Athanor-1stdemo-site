@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athanor Café & Pizzeria | Wood-Fired Pizza & Seafood — Dahab, Egypt</title>
+  <meta name="description" content="Wood-fired pizza, fresh seafood, and Egyptian cuisine on the Dahab waterfront. Breakfast, lunch, dinner & shisha with Red Sea views. A Dahab institution since 2012.">
+  <meta property="og:title" content="Athanor Café & Pizzeria | Dahab Waterfront">
+  <meta property="og:description" content="Wood-fired pizza, fresh seafood & Egyptian flavors on the Dahab waterfront.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════
+       ATHANOR — Woody Vintage Theme
+       Complete Standalone Stylesheet
+    ═══════════════════════════════════════════════ */
+    
+    :root {
+      /* Ember */
+      --ember-50: #fef6f0;
+      --ember-100: #fde9d8;
+      --ember-200: #f9cfaf;
+      --ember-700: #b03d1a;
+      --ember-800: #8d321c;
+      
+      /* Parchment */
+      --parch-50: #fefdfb;
+      --parch-100: #fcf8f1;
+      --parch-200: #f7efe1;
+      --parch-300: #f0e3cd;
+      --parch-400: #e5d1ad;
+      
+      /* Oak */
+      --oak-200: #e4d1b7;
+      --oak-300: #d3b38c;
+      --oak-400: #c19464;
+      --oak-500: #b57e4d;
+      --oak-600: #a46941;
+      --oak-700: #895337;
+      --oak-800: #714533;
+      
+      /* Espresso */
+      --esp-950: #2d201b;
+      --esp-900: #534034;
+      
+      /* Copper */
+      --copper-300: #eac680;
+      --copper-400: #e0a94e;
+      --copper-500: #d49335;
+      --copper-600: #bb7728;
+      
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-arabic: 'Noto Sans Arabic', 'Cairo', sans-serif;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    body {
+      font-family: var(--font-body);
+      background: var(--parch-200);
+      color: var(--esp-950);
+      line-height: 1.6;
+    }
+    
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    
+    /* ── Utilities ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .container-sm { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    .text-center { text-align: center; }
+    .font-display { font-family: var(--font-display); }
+    .font-arabic { font-family: var(--font-arabic); }
+    
+    /* ── Section Spacing ── */
+    .section { padding: 80px 0; }
+    @media (min-width: 768px) { .section { padding: 112px 0; } }
+    
+    /* ── Vintage Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .divider-line {
+      width: 40px;
+      height: 1px;
+      background: rgba(193, 148, 100, 0.3);
+    }
+    .divider-star {
+      color: rgba(212, 147, 53, 0.4);
+      font-size: 14px;
+    }
+    .divider-light .divider-line { background: rgba(229, 209, 173, 0.3); }
+    .divider-light .divider-star { color: rgba(234, 198, 128, 0.5); }
+    
+    /* ── Section Headers ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--copper-600);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 600;
+      color: var(--esp-950);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .section-title-light {
+      color: var(--parch-100);
+    }
+    
+    /* ═══════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 12px 0;
+      transition: all 0.4s ease;
+    }
+    .nav.scrolled {
+      background: rgba(45, 32, 27, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+      border-bottom: 1px solid rgba(137, 83, 55, 0.2);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo-icon { font-size: 20px; }
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--parch-100);
+    }
+    .nav-logo-sub {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--copper-400);
+    }
+    .nav-links {
+      display: none;
+      gap: 4px;
+    }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+    .nav-link {
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(252, 248, 241, 0.8);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--copper-300);
+      background: rgba(137, 83, 55, 0.3);
+    }
+    .nav-cta {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--ember-700);
+      border: 1px solid rgba(176, 61, 26, 0.4);
+      color: var(--parch-100);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    @media (min-width: 768px) {
+      .nav-cta { display: flex; }
+    }
+    .nav-cta:hover { background: #c44a1f; }
+    .nav-cta svg { width: 16px; height: 16px; fill: currentColor; }
+    
+    /* Mobile menu button */
+    .nav-burger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    @media (min-width: 768px) {
+      .nav-burger { display: none; }
+    }
+    .nav-burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--parch-200);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    
+    /* ═══════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, 
+        rgba(45, 32, 27, 0.65) 0%, 
+        rgba(45, 32, 27, 0.25) 50%, 
+        rgba(45, 32, 27, 0.8) 100%
+      );
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(45, 32, 27, 0.5) 100%);
+    }
+    .hero-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background: linear-gradient(to top, var(--parch-200), transparent);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 700px;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 24px;
+      border: 1px solid rgba(234, 198, 128, 0.3);
+      background: rgba(45, 32, 27, 0.3);
+      backdrop-filter: blur(8px);
+      margin-bottom: 24px;
+    }
+    .hero-badge-star { color: rgba(234, 198, 128, 0.5); font-size: 12px; }
+    .hero-badge-text {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--copper-300);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 10vw, 6rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--parch-100);
+      text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .hero-title-ar {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      color: var(--copper-400);
+      font-weight: 600;
+      margin-top: 8px;
+      letter-spacing: 0.05em;
+    }
+    .hero-subtitle {
+      margin-top: 20px;
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      font-weight: 300;
+      color: rgba(252, 248, 241, 0.9);
+      letter-spacing: 0.03em;
+      max-width: 450px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-subtitle-ar {
+      font-family: var(--font-arabic);
+      font-size: 14px;
+      color: rgba(229, 209, 173, 0.5);
+      margin-top: 4px;
+    }
+    .hero-buttons {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (min-width: 640px) {
+      .hero-buttons { flex-direction: row; justify-content: center; }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: rgba(45, 32, 27, 0.4);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(234, 198, 128, 0.4);
+      color: var(--copper-300);
+    }
+    .btn-primary:hover {
+      background: rgba(141, 50, 28, 0.5);
+      border-color: rgba(228, 133, 72, 0.4);
+      color: var(--parch-100);
+    }
+    .btn-whatsapp {
+      background: rgba(22, 101, 52, 0.5);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #bbf7d0;
+    }
+    .btn-whatsapp:hover {
+      background: rgba(21, 128, 61, 0.6);
+      color: white;
+    }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; }
+    
+    .hero-scroll {
+      position: absolute;
+      bottom: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(229, 209, 173, 0.35);
+    }
+    .hero-scroll-text {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, var(--copper-400), transparent);
+      opacity: 0.4;
+    }
+    
+    /* ═══════════════════════════════════════════════
+       STORY SECTION
+    ═══════════════════════════════════════════════ */
+    .story {
+      background: var(--parch-200);
+      position: relative;
+    }
+    .story-texture {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23654c32'/%3E%3C/svg%3E");
+    }
+    .story-grid {
+      display: grid;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .story-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+    }
+    .story-text p {
+      font-size: 15px;
+      color: var(--oak-800);
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+    .story-quote {
+      font-style: italic;
+      color: var(--oak-600);
+      font-size: 14px;
+      border-left: 2px solid rgba(234, 198, 128, 0.4);
+      padding-left: 16px;
+      margin-top: 8px;
+    }
+    .story-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .story-stat { text-align: center; }
+    .story-stat-value {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ember-700);
+    }
+    .story-stat-label {
+      font-size: 10px;
+      color: var(--oak-600);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-top: 4px;
+    }
+    .story-image-wrap { position: relative; }
+    .story-image {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border: 4px solid var(--parch-300);
+      box-shadow: 0 25px 50px rgba(45, 32, 27, 0.15);
+    }
+    .story-image-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -16px;
+      background: var(--esp-950);
+      color: var(--parch-100);
+      padding: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      border: 1px solid rgba(137, 83, 55, 0.3);
+    }
+    .story-image-badge-icon { font-size: 24px; margin-bottom: 4px; }
+    .story-image-badge-text {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--copper-300);
+      line-height: 1.4;
+    }
+    .story-image-corner {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 80px;
+      height: 80px;
+      border-top: 2px solid rgba(234, 198, 128, 0.3);
+      border-right: 2px solid rgba(234, 198, 128, 0.3);
+    }
+    
+    /* ═══════════════════════════════════════════════
+       MENU SECTION
+    ═══════════════════════════════════════════════ */
+    .menu {
+      background: var(--parch-100);
+      position: relative;
+    }
+    .menu-texture {
+      position: absolute;
+      inset: 0;
+      opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cline x1='0' y1='40' x2='40' y2='0' stroke='%23654c32' stroke-width='0.5'/%3E%3C/svg%3E");
+    }
+    .menu-categories { display: flex; flex-direction: column; gap: 28px; }
+    
+    .menu-card {
+      background: var(--parch-50);
+      border: 1px solid rgba(211, 179, 140, 0.3);
+      box-shadow: 0 4px 20px rgba(45, 32, 27, 0.05);
+      overflow: hidden;
+      transition: box-shadow 0.3s;
+    }
+    .menu-card:hover { box-shadow: 0 8px 30px rgba(45, 32, 27, 0.1); }
+    
+    .menu-card-header {
+      position: relative;
+      height: 144px;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .menu-card-header { height: 176px; }
+    }
+    .menu-card-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.08);
+    }
+    .menu-card-header-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(45, 32, 27, 0.75), rgba(45, 32, 27, 0.2), transparent);
+    }
+    .menu-card-header-content {
+      position: absolute;
+      bottom: 16px;
+      left: 20px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .menu-card-icon { font-size: 30px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+    .menu-card-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--parch-100);
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .menu-card-subtitle {
+      font-family: var(--font-arabic);
+      font-size: 10px;
+      color: rgba(234, 198, 128, 0.7);
+      letter-spacing: 0.1em;
+    }
+    
+    .menu-card-header-simple {
+      padding: 20px;
+      border-bottom: 1px solid rgba(211, 179, 140, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-card-header-simple .menu-card-icon { font-size: 24px; filter: none; }
+    .menu-card-header-simple .menu-card-title {
+      font-size: 18px;
+      color: var(--esp-950);
+      text-shadow: none;
+    }
+    .menu-card-header-simple .menu-card-subtitle { color: var(--oak-500); }
+    
+    .menu-items { }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(211, 179, 140, 0.15);
+      transition: background 0.15s;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover { background: rgba(252, 248, 241, 0.8); }
+    .menu-item.highlight { background: rgba(254, 246, 240, 0.5); }
+    
+    .menu-item-info { flex: 1; min-width: 0; }
+    .menu-item-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .menu-item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--esp-950);
+    }
+    .menu-item.highlight .menu-item-name { color: var(--ember-800); }
+    .menu-item-name-ar {
+      font-family: var(--font-arabic);
+      font-size: 11px;
+      color: var(--oak-400);
+    }
+    .menu-item-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 16px;
+      padding: 0 6px;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      border: 1px solid;
+    }
+    .menu-item-tag.vg { border-color: rgba(22, 163, 74, 0.3); color: #15803d; background: #f0fdf4; }
+    .menu-item-tag.v { border-color: rgba(5, 150, 105, 0.3); color: #047857; background: #ecfdf5; }
+    .menu-item-tag.sig {
+      background: var(--ember-700);
+      color: var(--parch-100);
+      border: none;
+      font-size: 8px;
+      letter-spacing: 0.15em;
+    }
+    .menu-item-desc {
+      font-size: 12px;
+      color: var(--oak-500);
+      margin-top: 2px;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+    .menu-item-price {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ember-700);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    
+    /* Compact menu cards */
+    .menu-compact-grid {
+      display: grid;
+      gap: 24px;
+    }
+    @media (min-width: 640px) {
+      .menu-compact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .menu-compact-card {
+      background: var(--parch-50);
+      border: 1px solid rgba(211, 179, 140, 0.3);
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(45, 32, 27, 0.05);
+    }
+    .menu-compact-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .menu-compact-icon { font-size: 20px; }
+    .menu-compact-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--esp-950);
+      letter-spacing: 0.03em;
+    }
+    .menu-compact-subtitle {
+      font-family: var(--font-arabic);
+      font-size: 10px;
+      color: var(--oak-500);
+    }
+    .menu-compact-list { list-style: none; }
+    .menu-compact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--oak-600);
+      font-weight: 300;
+      margin-bottom: 6px;
+    }
+    .menu-compact-list li::before {
+      content: "◆";
+      color: var(--copper-400);
+      font-size: 10px;
+      margin-top: 2px;
+    }
+    
+    .menu-footer {
+      text-align: center;
+      margin-top: 56px;
+    }
+    .menu-footer-note {
+      font-size: 12px;
+      color: var(--oak-500);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .btn-whatsapp-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: #15803d;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #f0fdf4;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .btn-whatsapp-solid:hover { background: #16a34a; }
+    .btn-whatsapp-solid:active { transform: scale(0.97); }
+    .btn-whatsapp-solid svg { width: 16px; height: 16px; fill: currentColor; }
+    
+    /* ═══════════════════════════════════════════════
+       GALLERY
+    ═══════════════════════════════════════════════ */
+    .gallery {
+      background: var(--esp-950);
+      padding: 80px 0;
+    }
+    @media (min-width: 768px) { .gallery { padding: 112px 0; } }
+    .gallery .section-label { color: var(--copper-400); }
+    .gallery .divider-line { background: rgba(212, 147, 53, 0.25); }
+    .gallery .divider-star { color: rgba(212, 147, 53, 0.35); }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(137, 83, 55, 0.2);
+      cursor: pointer;
+    }
+    .gallery-item::before {
+      content: "";
+      display: block;
+      padding-top: 100%;
+    }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item.wide::before { padding-top: 50%; }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.1);
+      transition: transform 0.7s;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(45, 32, 27, 0.7), transparent);
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 0.8; }
+    .gallery-item-label {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--copper-300);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-item-label { opacity: 1; }
+    
+    /* ═══════════════════════════════════════════════
+       REVIEWS
+    ═══════════════════════════════════════════════ */
+    .reviews {
+      background: var(--parch-200);
+      position: relative;
+    }
+    .reviews-texture {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23654c32'/%3E%3C/svg%3E");
+    }
+    .reviews-grid {
+      display: grid;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .review-card {
+      background: var(--parch-100);
+      border: 1px solid rgba(211, 179, 140, 0.3);
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(45, 32, 27, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+    }
+    .review-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(45, 32, 27, 0.1);
+    }
+    .review-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 16px;
+    }
+    .review-stars span {
+      color: var(--copper-500);
+      font-size: 14px;
+    }
+    .review-text {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--oak-800);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .review-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(211, 179, 140, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .review-author {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--esp-950);
+    }
+    .review-origin {
+      font-size: 11px;
+      color: var(--oak-500);
+    }
+    .review-source {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--oak-500);
+      background: var(--parch-200);
+      border: 1px solid rgba(211, 179, 140, 0.3);
+      padding: 2px 10px;
+    }
+    
+    /* ═══════════════════════════════════════════════
+       FIND US
+    ═══════════════════════════════════════════════ */
+    .findus { background: var(--parch-100); }
+    .findus-grid {
+      display: grid;
+      gap: 32px;
+    }
+    @media (min-width: 768px) {
+      .findus-grid { grid-template-columns: 2fr 3fr; }
+    }
+    .findus-info { display: flex; flex-direction: column; gap: 20px; }
+    .findus-card {
+      background: var(--parch-200);
+      border: 1px solid rgba(211, 179, 140, 0.3);
+      padding: 20px;
+    }
+    .findus-card-icon { font-size: 20px; margin-bottom: 8px; }
+    .findus-card-label {
+      font-size: 10px;
+      color: var(--oak-600);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 4px;
+    }
+    .findus-card-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--esp-950);
+      line-height: 1.5;
+    }
+    .findus-hours {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .findus-hour-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .findus-hour-row span:first-child { color: var(--oak-600); }
+    .findus-hour-row span:last-child { font-weight: 500; color: var(--esp-950); }
+    .findus-note {
+      font-size: 10px;
+      color: var(--oak-500);
+      font-style: italic;
+      margin-top: 12px;
+      letter-spacing: 0.05em;
+    }
+    .findus-directions {
+      background: var(--ember-50);
+      border: 1px solid rgba(237, 133, 72, 0.2);
+      padding: 20px;
+    }
+    .findus-directions h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ember-800);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .findus-directions p {
+      font-size: 14px;
+      color: rgba(141, 50, 28, 0.8);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+    .findus-map {
+      border: 1px solid rgba(211, 179, 140, 0.3);
+      box-shadow: 0 8px 30px rgba(45, 32, 27, 0.1);
+      overflow: hidden;
+      min-height: 320px;
+    }
+    .findus-map iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      border: none;
+    }
+    
+    /* ═══════════════════════════════════════════════
+       RESERVE CTA
+    ═══════════════════════════════════════════════ */
+    .reserve {
+      position: relative;
+      padding: 96px 0;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { .reserve { padding: 128px 0; } }
+    .reserve-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.15);
+    }
+    .reserve-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(45, 32, 27, 0.7);
+    }
+    .reserve-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(45, 32, 27, 0.4) 100%);
+    }
+    .reserve-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .reserve .section-label { color: var(--copper-300); }
+    .reserve .section-title { color: var(--parch-100); }
+    .reserve-text {
+      margin-top: 20px;
+      font-size: 15px;
+      color: rgba(240, 227, 205, 0.75);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .reserve .btn-whatsapp-solid {
+      margin-top: 36px;
+      padding: 16px 36px;
+      font-size: 14px;
+    }
+    .reserve-phone {
+      margin-top: 24px;
+      font-size: 14px;
+      color: rgba(229, 209, 173, 0.45);
+    }
+    .reserve-phone a {
+      color: rgba(234, 198, 128, 0.65);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .reserve-phone a:hover { color: var(--copper-300); }
+    
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    .footer {
+      background: var(--esp-950);
+      color: var(--parch-200);
+      padding: 56px 0;
+      border-top: 1px solid rgba(137, 83, 55, 0.2);
+    }
+    .footer-grid {
+      display: grid;
+      gap: 32px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr 1fr; align-items: start; }
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .footer-brand-icon { font-size: 20px; }
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--parch-100);
+    }
+    .footer-brand-name-ar {
+      font-family: var(--font-arabic);
+      font-size: 14px;
+      color: var(--copper-400);
+    }
+    .footer-desc {
+      font-size: 14px;
+      color: var(--oak-500);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+    .footer-link {
+      font-size: 14px;
+      color: var(--oak-500);
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--copper-300); }
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .footer-social { justify-content: flex-end; }
+    }
+    .footer-social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(137, 83, 55, 0.3);
+      color: var(--oak-500);
+      transition: all 0.2s;
+    }
+    .footer-social-link:hover {
+      background: rgba(141, 50, 28, 0.4);
+      border-color: rgba(176, 61, 26, 0.3);
+      color: var(--copper-300);
+    }
+    .footer-social-link svg { width: 16px; height: 16px; fill: currentColor; }
+    .footer-lang {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--oak-600);
+      margin-left: 8px;
+    }
+    .footer-lang-active { color: rgba(234, 198, 128, 0.7); font-weight: 500; }
+    .footer-bottom {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(137, 83, 55, 0.2);
+      text-align: center;
+    }
+    .footer-copyright {
+      font-size: 11px;
+      color: var(--oak-700);
+      letter-spacing: 0.1em;
+    }
+    
+    /* ═══════════════════════════════════════════════
+       FLOATING WHATSAPP MOBILE
+    ═══════════════════════════════════════════════ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #16a34a;
+      border-radius: 50%;
+      box-shadow: 0 4px 20px rgba(22, 163, 74, 0.3);
+      color: white;
+      transition: transform 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    .whatsapp-float:active { transform: scale(0.95); }
+    .whatsapp-float svg { width: 28px; height: 28px; fill: currentColor; }
+    @media (min-width: 768px) {
+      .whatsapp-float { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating WhatsApp (Mobile) -->
+  <a href="https://wa.me/201234567890?text=Hi!%20I'd%20like%20to%20reserve%20a%20table%20at%20Athanor%20🍕" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Reserve via WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">
+        <span class="nav-logo-icon">🔥</span>
+        <div>
+          <div class="nav-logo-text">ATHANOR</div>
+          <div class="nav-logo-sub">Café &amp; Pizzeria</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#findus" class="nav-link">Find Us</a>
+        <a href="#reserve" class="nav-link">Reserve</a>
+      </div>
+      <a href="https://wa.me/201234567890?text=Hi!%20I'd%20like%20to%20reserve%20a%20table%20at%20Athanor%20🍕" target="_blank" rel="noopener" class="nav-cta">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Reserve
+      </a>
+      <button class="nav-burger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <img src="https://images.pexels.com/photos/27670194/pexels-photo-27670194.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=1920" alt="Athanor waterfront dining" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-star">✦</span>
+        <span class="hero-badge-text">Est. Dahab · Wood-Fired</span>
+        <span class="hero-badge-star">✦</span>
+      </div>
+      <h1 class="hero-title">ATHANOR</h1>
+      <p class="hero-title-ar">أثانور</p>
+      <div class="divider divider-light">
+        <span class="divider-line"></span>
+        <span class="divider-star">✦</span>
+        <span class="divider-line"></span>
+      </div>
+      <p class="hero-subtitle">Wood-Fired Pizza &amp; Seafood on the Dahab Waterfront</p>
+      <p class="hero-subtitle-ar">بيتزا على الحطب وأكل بحري على كورنيش دهب</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary">
+          Explore Our Menu
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg>
+        </a>
+        <a href="https://wa.me/201234567890?text=Hi!%20I'd%20like%20to%20reserve%20a%20table%20at%20Athanor%20🍕" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Reserve on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span class="hero-scroll-text">Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="story section" id="story">
+    <div class="story-texture"></div>
+    <div class="container" style="position:relative;">
+      <div class="story-grid">
+        <div class="story-text">
+          <p class="section-label">Our Story · قصتنا</p>
+          <h2 class="section-title">A Dahab institution,<br>over a decade strong.</h2>
+          <div class="divider">
+            <span class="divider-line"></span>
+            <span class="divider-star">✦</span>
+            <span class="divider-line"></span>
+          </div>
+          <p>For over a decade, Athanor has been a cornerstone of Dahab's waterfront dining scene. Our wood-fired oven produces pizza that keeps visitors coming back year after year.</p>
+          <p>With fresh seafood from the Red Sea, authentic Egyptian flavors, and a menu that spans morning coffee to late-night shisha — Athanor isn't just a restaurant, it's where Dahab memories are made.</p>
+          <p class="story-quote">"The kind of place that makes you stay longer than you planned."</p>
+          <div class="story-stats">
+            <div class="story-stat">
+              <div class="story-stat-value">10+</div>
+              <div class="story-stat-label">Years</div>
+            </div>
+            <div class="story-stat">
+              <div class="story-stat-value">850+</div>
+              <div class="story-stat-label">Reviews</div>
+            </div>
+            <div class="story-stat">
+              <div class="story-stat-value">4.7</div>
+              <div class="story-stat-label">Rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="story-image-wrap">
+          <img src="https://images.pexels.com/photos/8412054/pexels-photo-8412054.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=800&w=640" alt="Warm dining atmosphere" class="story-image">
+          <div class="story-image-badge">
+            <div class="story-image-badge-icon">🔥</div>
+            <div class="story-image-badge-text">Wood-Fired<br>Since Day One</div>
+          </div>
+          <div class="story-image-corner"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu section" id="menu">
+    <div class="menu-texture"></div>
+    <div class="container-sm" style="position:relative;">
+      <div class="text-center" style="margin-bottom:56px;">
+        <p class="section-label">Our Menu · المنيو</p>
+        <h2 class="section-title">Something for Every Moment</h2>
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-star">✦</span>
+          <span class="divider-line"></span>
+        </div>
+        <p style="margin-top:12px;font-size:14px;color:#a46941;font-weight:300;">From sunrise breakfast to late-night shisha, our menu covers the full Dahab day.</p>
+      </div>
+
+      <div class="menu-categories">
+        <!-- Pizza -->
+        <div class="menu-card">
+          <div class="menu-card-header">
+            <img src="https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=900" alt="Wood-fired pizza">
+            <div class="menu-card-header-overlay"></div>
+            <div class="menu-card-header-content">
+              <span class="menu-card-icon">🍕</span>
+              <div>
+                <div class="menu-card-title">Pizza</div>
+                <div class="menu-card-subtitle">بيتزا · Wood-Fired</div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Margherita</span>
+                  <span class="menu-item-name-ar">مارجريتا</span>
+                </div>
+                <div class="menu-item-desc">San Marzano tomato, fior di latte, fresh basil</div>
+              </div>
+              <div class="menu-item-price">95 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Pepperoni</span>
+                  <span class="menu-item-name-ar">بيبروني</span>
+                </div>
+                <div class="menu-item-desc">Spicy pepperoni, mozzarella, tomato sauce</div>
+              </div>
+              <div class="menu-item-price">115 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Quattro Formaggi</span>
+                  <span class="menu-item-name-ar">كواترو فورماجي</span>
+                </div>
+                <div class="menu-item-desc">Mozzarella, gorgonzola, parmesan, ricotta</div>
+              </div>
+              <div class="menu-item-price">120 EGP</div>
+            </div>
+            <div class="menu-item highlight">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Athanor Special</span>
+                  <span class="menu-item-tag sig">★ SIGNATURE</span>
+                  <span class="menu-item-name-ar">سبيشال أثانور</span>
+                </div>
+                <div class="menu-item-desc">Our signature — grilled chicken, roasted peppers, olives, feta</div>
+              </div>
+              <div class="menu-item-price">130 EGP</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pasta -->
+        <div class="menu-card">
+          <div class="menu-card-header">
+            <img src="https://images.pexels.com/photos/7474121/pexels-photo-7474121.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=900" alt="Fresh pasta">
+            <div class="menu-card-header-overlay"></div>
+            <div class="menu-card-header-content">
+              <span class="menu-card-icon">🍝</span>
+              <div>
+                <div class="menu-card-title">Pasta</div>
+                <div class="menu-card-subtitle">باستا · Fresh & Handmade</div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Spaghetti Bolognese</span>
+                  <span class="menu-item-name-ar">سباغيتي بولونيز</span>
+                </div>
+                <div class="menu-item-desc">Slow-simmered beef ragù, parmesan</div>
+              </div>
+              <div class="menu-item-price">90 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Penne Arrabiata</span>
+                  <span class="menu-item-tag v">V</span>
+                  <span class="menu-item-name-ar">بيني أرابياتا</span>
+                </div>
+                <div class="menu-item-desc">Spicy tomato sauce, garlic, chili flakes</div>
+              </div>
+              <div class="menu-item-price">80 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Seafood Linguine</span>
+                  <span class="menu-item-name-ar">لينجويني بحري</span>
+                </div>
+                <div class="menu-item-desc">Shrimp, calamari, mussels in white wine sauce</div>
+              </div>
+              <div class="menu-item-price">140 EGP</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seafood -->
+        <div class="menu-card">
+          <div class="menu-card-header">
+            <img src="https://images.pexels.com/photos/4869334/pexels-photo-4869334.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=900" alt="Fresh seafood">
+            <div class="menu-card-header-overlay"></div>
+            <div class="menu-card-header-content">
+              <span class="menu-card-icon">🐟</span>
+              <div>
+                <div class="menu-card-title">Seafood</div>
+                <div class="menu-card-subtitle">أكل بحري · Catch of the Red Sea</div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Grilled Catch of the Day</span>
+                  <span class="menu-item-name-ar">سمك اليوم المشوي</span>
+                </div>
+                <div class="menu-item-desc">Fresh whole fish, herbs, lemon — ask your waiter</div>
+              </div>
+              <div class="menu-item-price">130 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Calamari Fritti</span>
+                  <span class="menu-item-name-ar">كاليماري مقلي</span>
+                </div>
+                <div class="menu-item-desc">Lightly fried squid rings, tartar sauce, lemon</div>
+              </div>
+              <div class="menu-item-price">100 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Grilled Shrimp Platter</span>
+                  <span class="menu-item-name-ar">طبق جمبري مشوي</span>
+                </div>
+                <div class="menu-item-desc">Jumbo Red Sea shrimp, garlic butter, rice</div>
+              </div>
+              <div class="menu-item-price">160 EGP</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Egyptian -->
+        <div class="menu-card">
+          <div class="menu-card-header-simple">
+            <span class="menu-card-icon">🥘</span>
+            <div>
+              <div class="menu-card-title">Egyptian Specialties</div>
+              <div class="menu-card-subtitle">أكل مصري · Authentic Flavors</div>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Molokhia</span>
+                  <span class="menu-item-name-ar">ملوخية</span>
+                </div>
+                <div class="menu-item-desc">Traditional green soup with rice & bread</div>
+              </div>
+              <div class="menu-item-price">75 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Chicken Tagine</span>
+                  <span class="menu-item-name-ar">طاجن فراخ</span>
+                </div>
+                <div class="menu-item-desc">Slow-cooked in clay pot with vegetables</div>
+              </div>
+              <div class="menu-item-price">95 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Mixed Grill</span>
+                  <span class="menu-item-name-ar">مشويات مشكلة</span>
+                </div>
+                <div class="menu-item-desc">Kofta, chicken, lamb — charcoal grilled</div>
+              </div>
+              <div class="menu-item-price">140 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Koshari</span>
+                  <span class="menu-item-tag vg">VG</span>
+                  <span class="menu-item-name-ar">كشري</span>
+                </div>
+                <div class="menu-item-desc">Egypt's beloved rice, lentils, pasta & crispy onions</div>
+              </div>
+              <div class="menu-item-price">55 EGP</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakfast -->
+        <div class="menu-card">
+          <div class="menu-card-header">
+            <img src="https://images.pexels.com/photos/2662875/pexels-photo-2662875.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=900" alt="Breakfast spread">
+            <div class="menu-card-header-overlay"></div>
+            <div class="menu-card-header-content">
+              <span class="menu-card-icon">☕</span>
+              <div>
+                <div class="menu-card-title">Breakfast</div>
+                <div class="menu-card-subtitle">فطار · 8 AM – 12 PM</div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Full Athanor Breakfast</span>
+                  <span class="menu-item-name-ar">فطار أثانور</span>
+                </div>
+                <div class="menu-item-desc">Eggs, cheese, foul, falafel, bread, jam, tea</div>
+              </div>
+              <div class="menu-item-price">85 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Foul & Falafel</span>
+                  <span class="menu-item-tag vg">VG</span>
+                  <span class="menu-item-name-ar">فول وفلافل</span>
+                </div>
+                <div class="menu-item-desc">Classic Egyptian with tahini & fresh bread</div>
+              </div>
+              <div class="menu-item-price">50 EGP</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Shakshuka</span>
+                  <span class="menu-item-tag v">V</span>
+                  <span class="menu-item-name-ar">شكشوكة</span>
+                </div>
+                <div class="menu-item-desc">Eggs in spiced tomato sauce, fresh bread</div>
+              </div>
+              <div class="menu-item-price">60 EGP</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drinks & Shisha -->
+        <div class="menu-compact-grid">
+          <div class="menu-compact-card">
+            <div class="menu-compact-header">
+              <span class="menu-compact-icon">🥤</span>
+              <div>
+                <div class="menu-compact-title">Drinks</div>
+                <div class="menu-compact-subtitle">مشروبات</div>
+              </div>
+            </div>
+            <ul class="menu-compact-list">
+              <li>Fresh Mango Juice — 35 EGP</li>
+              <li>Strawberry Smoothie — 40 EGP</li>
+              <li>Lemon & Mint — 25 EGP</li>
+              <li>Cappuccino — 35 EGP</li>
+              <li>Bedouin Tea — 15 EGP</li>
+              <li>Fresh Orange Juice — 30 EGP</li>
+            </ul>
+          </div>
+          <div class="menu-compact-card">
+            <div class="menu-compact-header">
+              <span class="menu-compact-icon">💨</span>
+              <div>
+                <div class="menu-compact-title">Shisha</div>
+                <div class="menu-compact-subtitle">شيشة</div>
+              </div>
+            </div>
+            <ul class="menu-compact-list">
+              <li>Classic Flavors available</li>
+              <li>Grape • Mint • Apple</li>
+              <li>Double Apple • Watermelon</li>
+              <li>Mixed Fruits • Lemon Mint</li>
+              <li>Ask for today's specials</li>
+              <li>From 50 EGP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-footer">
+        <p class="menu-footer-note">Prices are approximate. Menu updated seasonally.</p>
+        <a href="https://wa.me/201234567890?text=Hi!%20I'd%20like%20to%20ask%20about%20today's%20specials%20at%20Athanor%20🍕" target="_blank" rel="noopener" class="btn-whatsapp-solid">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Ask About Today's Specials
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:48px;">
+        <p class="section-label">The Athanor Experience · تجربة أثانور</p>
+        <h2 class="section-title section-title-light">Moments Worth Savouring</h2>
+        <div class="divider divider-light">
+          <span class="divider-line"></span>
+          <span class="divider-star">✦</span>
+          <span class="divider-line"></span>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item wide tall">
+          <img src="https://images.pexels.com/photos/27670194/pexels-photo-27670194.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=800&w=800" alt="Waterfront Dining">
+          <div class="gallery-item-overlay"></div>
+          <span class="gallery-item-label">Waterfront Dining</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400" alt="Wood Oven">
+          <div class="gallery-item-overlay"></div>
+          <span class="gallery-item-label">From Our Wood Oven</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/4869334/pexels-photo-4869334.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400" alt="Fresh Seafood">
+          <div class="gallery-item-overlay"></div>
+          <span class="gallery-item-label">Fresh Seafood</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/11009205/pexels-photo-11009205.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400" alt="Fresh Juices">
+          <div class="gallery-item-overlay"></div>
+          <span class="gallery-item-label">Fresh Juices</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/2662875/pexels-photo-2662875.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400" alt="Morning Spread">
+          <div class="gallery-item-overlay"></div>
+          <span class="gallery-item-label">Morning Spread</span>
+        </div>
+        <div class="gallery-item wide">
+          <img src="https://images.pexels.com/photos/11196787/pexels-photo-11196787.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=800" alt="Dinner by the Sea">
+          <div class="gallery-item-overlay"></div>
+          <span class="gallery-item-label">Dinner by the Sea</span>
+        </div>
+        <div class="gallery-item wide">
+          <img src="https://images.pexels.com/photos/14718326/pexels-photo-14718326.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=800" alt="Sunset Views">
+          <div class="gallery-item-overlay"></div>
+          <span class="gallery-item-label">Sunset Views</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/7474121/pexels-photo-7474121.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400" alt="Handmade Pasta">
+          <div class="gallery-item-overlay"></div>
+          <span class="gallery-item-label">Handmade Pasta</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.pexels.com/photos/8412054/pexels-photo-8412054.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400" alt="Evening Ambiance">
+          <div class="gallery-item-overlay"></div>
+          <span class="gallery-item-label">Evening Ambiance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews section" id="reviews">
+    <div class="reviews-texture"></div>
+    <div class="container-sm" style="position:relative;">
+      <div class="text-center" style="margin-bottom:56px;">
+        <p class="section-label">What Our Guests Say · آراء ضيوفنا</p>
+        <h2 class="section-title">Don't Take Our Word for It</h2>
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-star">✦</span>
+          <span class="divider-line"></span>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"Best pizza in Dahab — the wood-fired oven makes all the difference. And that view! We ate here every single evening."</p>
+          <div class="review-footer">
+            <div>
+              <div class="review-author">Emma R.</div>
+              <div class="review-origin">London, UK</div>
+            </div>
+            <span class="review-source">Google</span>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"We came back every night of our trip. The seafood is incredible and the staff treats you like family. The shisha is perfect too."</p>
+          <div class="review-footer">
+            <div>
+              <div class="review-author">Stefan K.</div>
+              <div class="review-origin">Munich, Germany</div>
+            </div>
+            <span class="review-source">TripAdvisor</span>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"Perfect spot for breakfast with a sea view. The fresh juice is amazing and the shakshuka is the best I've had in Dahab."</p>
+          <div class="review-footer">
+            <div>
+              <div class="review-author">Marie L.</div>
+              <div class="review-origin">Paris, France</div>
+            </div>
+            <span class="review-source">Google</span>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"A Dahab institution. Been coming here for years and it never disappoints. The Athanor Special pizza is a must-order."</p>
+          <div class="review-footer">
+            <div>
+              <div class="review-author">Ahmed S.</div>
+              <div class="review-origin">Cairo, Egypt</div>
+            </div>
+            <span class="review-source">TripAdvisor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Find Us -->
+  <section class="findus section" id="findus">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:48px;">
+        <p class="section-label">Visit Us · زورونا</p>
+        <h2 class="section-title">On the Dahab Waterfront</h2>
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-star">✦</span>
+          <span class="divider-line"></span>
+        </div>
+      </div>
+      <div class="findus-grid">
+        <div class="findus-info">
+          <div class="findus-card">
+            <div class="findus-card-icon">📍</div>
+            <div class="findus-card-label">Address</div>
+            <div class="findus-card-value">Dahab Waterfront (Masbat / Lighthouse Area)<br>South Sinai, Egypt</div>
+          </div>
+          <div class="findus-card">
+            <div class="findus-card-icon">🕐</div>
+            <div class="findus-card-label">Opening Hours</div>
+            <div class="findus-hours">
+              <div class="findus-hour-row">
+                <span>Breakfast</span>
+                <span>8:00 – 12:00</span>
+              </div>
+              <div class="findus-hour-row">
+                <span>Lunch & Dinner</span>
+                <span>12:00 – 23:00</span>
+              </div>
+            </div>
+            <p class="findus-note">Open 7 days a week</p>
+          </div>
+          <div class="findus-directions">
+            <h4>🧭 How to Find Us</h4>
+            <p>We're on the waterfront promenade in the Masbat / Lighthouse area of Dahab. Walk along the sea and look for our sign. Any taxi driver in Dahab knows Athanor — just say the name!</p>
+          </div>
+        </div>
+        <div class="findus-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3490!2d34.51!3d28.49!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI5JzI0LjAiTiAzNMKwMzAnMzYuMCJF!5e0!3m2!1sen!2seg!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Athanor Location"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserve CTA -->
+  <section class="reserve" id="reserve">
+    <img src="https://images.pexels.com/photos/14718326/pexels-photo-14718326.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=800&w=1600" alt="Sunset" class="reserve-bg">
+    <div class="reserve-overlay"></div>
+    <div class="reserve-vignette"></div>
+    <div class="reserve-content">
+      <p class="section-label">Reserve Your Table · احجز ترابيزتك</p>
+      <h2 class="section-title section-title-light">Your Table Is Waiting</h2>
+      <div class="divider divider-light">
+        <span class="divider-line"></span>
+        <span class="divider-star">✦</span>
+        <span class="divider-line"></span>
+      </div>
+      <p class="reserve-text">Send us a message to reserve your table, ask about today's specials, or plan a group dinner. We'll take care of the rest.</p>
+      <a href="https://wa.me/201234567890?text=Hi!%20I'd%20like%20to%20reserve%20a%20table%20at%20Athanor%20🍕" target="_blank" rel="noopener" class="btn-whatsapp-solid">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Message Us on WhatsApp
+      </a>
+      <p class="reserve-phone">Or call us: <a href="tel:+201234567890">+20 123 456 7890</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="footer-brand-icon">🔥</span>
+            <div>
+              <div class="footer-brand-name">ATHANOR</div>
+              <div class="footer-brand-name-ar">أثانور</div>
+            </div>
+          </div>
+          <p class="footer-desc">Wood-fired pizza, fresh seafood & Egyptian cuisine on the Dahab waterfront.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#top" class="footer-link">Home</a>
+          <a href="#menu" class="footer-link">Menu</a>
+          <a href="#gallery" class="footer-link">Gallery</a>
+          <a href="#reviews" class="footer-link">Reviews</a>
+          <a href="#findus" class="footer-link">Find Us</a>
+          <a href="#reserve" class="footer-link">Reserve</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <div class="footer-lang">
+            <span class="footer-lang-active">EN</span>
+            <span>|</span>
+            <span>عربي</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2025 Athanor Café & Pizzeria — Dahab, Egypt</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
